@@ -1,0 +1,92 @@
+<div class="predict-bg" role="region" aria-label="Demand prediction background">
+
+  <div class="container">
+    <h2>Smart Demand Prediction</h2>
+
+    <form (ngSubmit)="onSubmit()" class="prediction-form">
+    <!-- 1️⃣ Item Type -->
+    <label>Item Type:</label>
+    <select [(ngModel)]="itemType" name="itemType">
+      <option value="">Select Item Type</option>
+      <option>Fruits and Vegetables</option>
+      <option>Snack Foods</option>
+      <option>Household</option>
+      <option>Frozen Foods</option>
+      <option>Dairy</option>
+    </select>
+
+    <!-- 2️⃣ Item Fat Content -->
+    <label>Item Fat Content:</label>
+    <select [(ngModel)]="itemFatContent" name="itemFatContent">
+      <option value="">Select Fat Content</option>
+      <option>Low Fat</option>
+      <option>Regular</option>
+    </select>
+
+    <!-- 3️⃣ Outlet Size -->
+    <label>Outlet Size:</label>
+    <select [(ngModel)]="outletSize" name="outletSize">
+      <option value="">Select Size</option>
+      <option>Small</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <!-- 4️⃣ Outlet Location Type -->
+    <label>Outlet Location Type:</label>
+    <select [(ngModel)]="outletLocationType" name="outletLocationType">
+      <option value="">Select Location</option>
+      <option>T1</option>
+      <option>T2</option>
+      <option>T3</option>
+    </select>
+
+    <!-- 5️⃣ Outlet Type -->
+    <label>Outlet Type:</label>
+    <select [(ngModel)]="outletType" name="outletType">
+      <option value="">Select Outlet Type</option>
+      <option>Supermarket Type1</option>
+      <option>Supermarket Type2</option>
+      <option>Grocery Store</option>
+    </select>
+
+    <!-- 6️⃣ Item Visibility -->
+    <label>Item Visibility:</label>
+    <input type="number" [(ngModel)]="itemVisibility" name="itemVisibility" step="0.01">
+
+    <!-- 7️⃣ Item Weight -->
+    <label>Item Weight:</label>
+    <input type="number" [(ngModel)]="itemWeight" name="itemWeight" step="0.1">
+
+    <!-- 8️⃣ Item MRP -->
+    <label>Item MRP:</label>
+    <input type="number" [(ngModel)]="itemMRP" name="itemMRP" step="0.01">
+
+    <!-- 9️⃣ Year -->
+    <label>Year:</label>
+    <input type="number" [(ngModel)]="year" name="year" min="2000" max="2030">
+
+    <!-- 🔟 Month -->
+    <label>Month:</label>
+    <input type="number" [(ngModel)]="month" name="month" min="1" max="12">
+
+    <button type="submit">Predict</button>
+  </form>
+
+  <!-- Result Section -->
+  <div *ngIf="predictedDemand !== null">
+    <h3>Predicted Demand: {{ predictedDemand | number:'1.0-2' }} units</h3>
+  </div>
+
+  <!-- Chart -->
+  <canvas id="demandChart" width="400" height="200"></canvas>
+
+  <!-- Error Message -->
+  <p *ngIf="error" style="color:red;">{{ error }}</p>
+
+  </div>
+
+</div>
+
+
+
